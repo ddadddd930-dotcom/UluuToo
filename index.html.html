@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Улуу Тоо — кафе у подножья гор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-cream:#F3ECDC;
+  --ink:#241F19;
+  --mountain:#283B30;
+  --mountain-deep:#1A2620;
+  --terracotta:#B8472E;
+  --gold:#C49A3D;
+  --line:rgba(36,31,25,.16);
+  --r-card: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-cream);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;letter-spacing:-.01em;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;}
+a{color:inherit;text-decoration:none;}
+
+/* ornament divider — felt/shyrdak inspired zigzag */
+.ornament{
+  height:14px;
+  width:100%;
+  background:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25.5%) 0 0/14px 14px,
+    linear-gradient(225deg, var(--gold) 25%, transparent 25.5%) 0 0/14px 14px,
+    linear-gradient(45deg, var(--terracotta) 25%, transparent 25.5%) 0 0/14px 14px,
+    linear-gradient(315deg, var(--terracotta) 25%, transparent 25.5%) 0 0/14px 14px;
+  background-color: var(--mountain-deep);
+}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg-cream);
+  border-bottom:2px solid var(--ink);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+  max-width:1240px;margin:0 auto;
+  gap:12px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:800;font-size:1.25rem;
+}
+.logo svg{flex:none;}
+.navlinks{display:flex;gap:22px;font-size:.92rem;font-weight:600;}
+.navlinks a{position:relative;padding:4px 0;}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--terracotta);transition:width .2s;}
+.navlinks a:hover:after{width:100%;}
+.cta-btn{
+  background:var(--terracotta);color:#fff;font-weight:700;font-size:.88rem;
+  padding:10px 18px;border-radius:6px;border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  white-space:nowrap;
+}
+.cta-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+.burger{display:none;}
+
+/* ===== HERO ===== */
+.hero{
+  background:var(--mountain-deep);
+  color:#F3ECDC;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:0;
+  max-width:1240px;margin:0 auto;
+  min-height:560px;
+}
+.hero-text{
+  padding:48px 20px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:18px;
+  border-right:2px solid rgba(243,236,220,.15);
+}
+.hero-text .eyebrow{color:var(--gold);}
+.hero-text h1{
+  font-size:clamp(2.2rem,5.5vw,3.6rem);
+  line-height:1.03;
+}
+.hero-text h1 em{color:var(--terracotta);font-style:normal;}
+.hero-text p{max-width:480px;color:#D9D2C2;font-size:1.02rem;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}
+.btn-outline{
+  border:2px solid #F3ECDC;color:#F3ECDC;font-weight:700;font-size:.9rem;
+  padding:11px 18px;border-radius:6px;
+}
+.hero-stats{
+  display:flex;gap:26px;margin-top:18px;flex-wrap:wrap;
+  border-top:1px solid rgba(243,236,220,.18);padding-top:18px;
+}
+.hero-stats div b{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--gold);}
+.hero-stats div span{font-size:.74rem;color:#B9B2A0;}
+
+.hero-media{
+  display:grid;grid-template-rows:1.3fr 1fr;gap:2px;
+  background:rgba(243,236,220,.15);
+}
+.hero-media .ph{
+  background-size:cover;background-position:center;
+  position:relative;
+}
+.hero-media .ph::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(26,38,32,0) 40%, rgba(26,38,32,.55));
+}
+.ph1{background-image:url('https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=900&auto=format&fit=crop');}
+.ph2{background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop');}
+
+/* ===== SECTION SHELL ===== */
+section{padding:54px 0 50px;}
+.section-head{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;
+  margin-bottom:26px;
+}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);}
+.section-head .eyebrow{color:var(--terracotta);}
+.tag-pill{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;
+  border:1px solid var(--ink);border-radius:30px;padding:5px 12px;letter-spacing:.04em;
+}
+
+/* ===== MENU ===== */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.menu-card{
+  background:#fff;border:2px solid var(--ink);border-radius:var(--r-card);
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:4px 4px 0 var(--line);
+}
+.menu-card .img{height:140px;background-size:cover;background-position:center;}
+.menu-card .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.menu-card h3{font-size:1.05rem;line-height:1.2;}
+.menu-card p{font-size:.82rem;color:#564E40;flex:1;}
+.menu-card .price{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px dashed var(--line);padding-top:8px;margin-top:4px;
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.85rem;color:var(--terracotta);
+}
+.m1{background-image:url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=600&auto=format&fit=crop');}
+.m2{background-image:url('https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=600&auto=format&fit=crop');}
+.m3{background-image:url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?q=80&w=600&auto=format&fit=crop');}
+.m4{background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=600&auto=format&fit=crop');}
+.m5{background-image:url('https://images.unsplash.com/photo-1576402187878-1b3741f6e92e?q=80&w=600&auto=format&fit=crop');}
+.m6{background-image:url('https://images.unsplash.com/photo-1473093226795-af9932fe5856?q=80&w=600&auto=format&fit=crop');}
+.m7{background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=600&auto=format&fit=crop');}
+.m8{background-image:url('https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=600&auto=format&fit=crop');}
+
+/* ===== ABOUT ===== */
+.about{background:var(--mountain);color:#F3ECDC;}
+.about-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;
+}
+.about-grid .eyebrow{color:var(--gold);}
+.about-grid h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin:10px 0 16px;}
+.about-grid p{color:#D9D2C2;margin-bottom:14px;font-size:.98rem;}
+blockquote{
+  border-left:3px solid var(--terracotta);padding-left:16px;margin:18px 0;
+  font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:#F3ECDC;
+}
+.about-img{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.about-img img{height:100%;object-fit:cover;border-radius:8px;aspect-ratio:1/1;}
+.about-img img:first-child{aspect-ratio:auto;height:330px;}
+
+/* ===== GALLERY STRIP ===== */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+.gallery img{height:160px;width:100%;object-fit:cover;border-radius:6px;}
+
+/* ===== LOCATION ===== */
+.loc-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.loc-card{
+  border:2px solid var(--ink);border-radius:var(--r-card);
+  padding:22px;background:#fff;box-shadow:5px 5px 0 var(--line);
+}
+.loc-card h3{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.hours-table{width:100%;font-size:.92rem;border-collapse:collapse;}
+.hours-table tr{border-bottom:1px dashed var(--line);}
+.hours-table td{padding:7px 0;}
+.hours-table td:last-child{text-align:right;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:.84rem;}
+.contact-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem;}
+.contact-row:last-child{border-bottom:none;}
+.map-card{
+  border:2px solid var(--ink);border-radius:var(--r-card);overflow:hidden;
+  min-height:280px;background:
+    repeating-linear-gradient(45deg, #DCD2B6 0 14px, #E6DCC2 14px 28px);
+  position:relative;
+}
+.map-pin{
+  position:absolute;top:50%;left:48%;transform:translate(-50%,-100%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.map-pin svg{filter:drop-shadow(2px 3px 0 var(--ink));}
+.map-pin span{
+  background:var(--ink);color:#F3ECDC;font-size:.72rem;font-weight:700;
+  padding:4px 9px;border-radius:5px;margin-top:4px;white-space:nowrap;
+}
+
+/* ===== FOOTER ===== */
+footer{background:var(--mountain-deep);color:#D9D2C2;padding:40px 0 22px;}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-bottom:26px;}
+.footer-grid h4{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
+.footer-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;}
+.footer-bottom{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  border-top:1px solid rgba(243,236,220,.15);padding-top:18px;
+  font-size:.78rem;color:#9D9684;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:980px){
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery{grid-template-columns:repeat(3,1fr);}
+  .about-grid{grid-template-columns:1fr;}
+  .about-img img:first-child{height:240px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:760px){
+  .navlinks{display:none;}
+  .hero-grid{grid-template-columns:1fr;min-height:auto;}
+  .hero-text{border-right:none;padding:34px 20px 26px;}
+  .hero-media{grid-template-rows:1fr;grid-template-columns:1fr 1fr;}
+  .loc-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:20px;}
+  section{padding:38px 0;}
+}
+@media (max-width:520px){
+  .menu-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .menu-card .img{height:100px;}
+  .menu-card .body{padding:10px;}
+  .gallery{grid-template-columns:repeat(2,1fr);}
+  .gallery img{height:120px;}
+  .hero-stats{gap:18px;}
+  .cta-btn{padding:9px 14px;font-size:.82rem;}
+  .logo{font-size:1.05rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 40 40"><polygon points="20,4 34,30 24,30 20,20 16,30 6,30" fill="#B8472E"/><polygon points="20,4 27,18 20,15 13,18" fill="#C49A3D"/></svg>
+      Улуу Тоо
+    </div>
+    <nav class="navlinks">
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#gallery">Атмосфера</a>
+      <a href="#loc">Контакты</a>
+    </nav>
+    <a href="#loc" class="cta-btn">Забронировать стол</a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0;">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Кафе у подножья гор · Бишкек</span>
+      <h1>Вкус, рождённый <em>в горах</em>, подан к вашему столу</h1>
+      <p>Улуу Тоо — это национальная кухня без компромиссов: бешбармак, манты на пару, свежий боорсок и кумыс прямиком с джайлоо. Тепло очага в самом центре города.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="cta-btn">Смотреть меню</a>
+        <a href="#loc" class="btn-outline">Как добраться</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12 лет</b><span>на рынке Бишкека</span></div>
+        <div><b>40+</b><span>блюд в меню</span></div>
+        <div><b>4.8★</b><span>оценка гостей</span></div>
+        <div><b>08:00–23:00</b><span>без выходных</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="ph ph1"></div>
+      <div class="ph ph2"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament"></div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Меню</span>
+        <h2>Главные блюда дома</h2>
+      </div>
+      <span class="tag-pill">обновляется по сезону</span>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="img m1"></div>
+        <div class="body">
+          <h3>Бешбармак</h3>
+          <p>Домашняя лапша с отварной говядиной и луковым соусом.</p>
+          <div class="price"><span>порция</span><span>420 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m2"></div>
+        <div class="body">
+          <h3>Манты на пару</h3>
+          <p>Тонкое тесто, сочная начинка, подаём с каймаком.</p>
+          <div class="price"><span>5 шт</span><span>280 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m3"></div>
+        <div class="body">
+          <h3>Боорсок свежий</h3>
+          <p>Жарим каждый час, подаём горячим с мёдом и сметаной.</p>
+          <div class="price"><span>порция</span><span>150 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m4"></div>
+        <div class="body">
+          <h3>Лагман по-домашнему</h3>
+          <p>Тянутая лапша, овощи, говядина, в меру острый.</p>
+          <div class="price"><span>порция</span><span>320 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m5"></div>
+        <div class="body">
+          <h3>Шорпо наваристое</h3>
+          <p>Бульон на косточке, картофель, свежая зелень.</p>
+          <div class="price"><span>порция</span><span>260 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m6"></div>
+        <div class="body">
+          <h3>Кумыс с джайлоо</h3>
+          <p>Привозим напрямую от пастухов Кочкорки.</p>
+          <div class="price"><span>0,5 л</span><span>120 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m7"></div>
+        <div class="body">
+          <h3>Плов узгенский</h3>
+          <p>Рассыпчатый рис, морковь, нежная баранина.</p>
+          <div class="price"><span>порция</span><span>300 сом</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="img m8"></div>
+        <div class="body">
+          <h3>Чай с чабрецом</h3>
+          <p>Травы с предгорий Тянь-Шаня, подаём в чайнике.</p>
+          <div class="price"><span>чайник</span><span>90 сом</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=700&auto=format&fit=crop" alt="горы">
+      <img src="https://images.unsplash.com/photo-1532509774891-2723e1ddb12a?q=80&w=500&auto=format&fit=crop" alt="очаг">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=500&auto=format&fit=crop" alt="юрта">
+    </div>
+    <div>
+      <span class="eyebrow">Наша история</span>
+      <h2>Название в честь горы, что видна из каждого окна</h2>
+      <p>Улуу Тоо переводится как «Великая гора». Мы открылись в 2013 году с одной идеей: готовить так, как готовят дома — без спешки и лишних добавок, на углях и в казане.</p>
+      <p>Продукты везём от фермеров Чуйской и Нарынской области, а рецепты передаём от бабушек поваров. Каждое блюдо — это маленькое путешествие в горы без необходимости туда ехать.</p>
+      <blockquote>«Гость — это не клиент, а человек, которого встречают так, будто он вернулся домой».</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Атмосфера</span>
+        <h2>Внутри Улуу Тоо</h2>
+      </div>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=400&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=400&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=400&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?q=80&w=400&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=400&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=400&auto=format&fit=crop">
+    </div>
+  </div>
+</section>
+
+<div class="ornament"></div>
+
+<section id="loc">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Контакты</span>
+        <h2>Найти и забронировать</h2>
+      </div>
+    </div>
+    <div class="loc-grid">
+      <div class="map-card">
+        <div class="map-pin">
+          <svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 0C6.7 0 0 6.7 0 15c0 10.5 15 23 15 23s15-12.5 15-23C30 6.7 23.3 0 15 0z" fill="#B8472E"/><circle cx="15" cy="15" r="6" fill="#F3ECDC"/></svg>
+          <span>Улуу Тоо</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="loc-card">
+          <h3>🕐 Часы работы</h3>
+          <table class="hours-table">
+            <tr><td>Понедельник – пятница</td><td>08:00 – 23:00</td></tr>
+            <tr><td>Суббота – воскресенье</td><td>09:00 – 00:00</td></tr>
+            <tr><td>Банкеты и тои</td><td>по записи</td></tr>
+          </table>
+        </div>
+        <div class="loc-card">
+          <h3>📍 Контакты</h3>
+          <div class="contact-row">ул. Чуй 123, Бишкек</div>
+          <div class="contact-row">+996 700 123 456</div>
+          <div class="contact-row">@uluutoo_bishkek</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Улуу Тоо</h4>
+        <p style="max-width:320px;font-size:.9rem;color:#B9B2A0;">Национальная кухня Кыргызстана в самом сердце Бишкека. Готовим так, как готовят дома.</p>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#menu">Меню</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#gallery">Атмосфера</a></li>
+          <li><a href="#loc">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Соцсети</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">2GIS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Улуу Тоо. Все права защищены.</span>
+      <span>Сделано с теплом гор.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
